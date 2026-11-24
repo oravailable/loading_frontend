@@ -9,6 +9,8 @@ export interface Containership {
   video_url: string;
   likes_count: number;
   status: 'published';
+  is_creator?: 0 | 1;
+  is_liked?: 0 | 1;
 }
 
 export interface CapacityRange { min: number; max: number }

@@ -4,7 +4,9 @@ import { HashRouter } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './styles.css';
 import { ContainershipsApp } from './ContainershipsApp';
+import { Provider } from 'react-redux';
+import { containershipsStore } from './store/containershipsStore';
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><HashRouter><ContainershipsApp /></HashRouter></StrictMode>,
+  <StrictMode><Provider store={containershipsStore}><HashRouter><ContainershipsApp /></HashRouter></Provider></StrictMode>,
 );

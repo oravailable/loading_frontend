@@ -3,7 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import type { CapacityRange } from '../types/containerships';
 
-export const CAPACITY_LIMIT = 20000;
+export const CAPACITY_LIMIT = 100000;
 export const FULL_RANGE: CapacityRange = { min: 0, max: CAPACITY_LIMIT };
 interface Props { value: CapacityRange; onApply: (range: CapacityRange) => void }
 
@@ -15,7 +15,7 @@ export function ContainershipsCapacityFilter({ value, onApply }: Props) {
     event.preventDefault();
     const range = { min: Number(min), max: Number(max) };
     if (min === '' || max === '' || !Number.isInteger(range.min) || !Number.isInteger(range.max) || range.min < 0 || range.max > CAPACITY_LIMIT || range.min > range.max) {
-      setError('Укажите диапазон от 0 до 20 000 TEU: минимум не больше максимума.');
+      setError('Укажите диапазон от 0 до 100 000 TEU: минимум не больше максимума.');
       return;
     }
     setError('');

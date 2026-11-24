@@ -68,4 +68,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .feed-parameters dd:last-child { margin-bottom: 0; }
 .empty-feed { padding: 30px 18px; }
 .empty-feed h1 { font-size: 25px; }
+.app-controls { min-width: 0; margin: 0; padding: 0; border: 0; }
+.containerships-loading { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgb(255 255 255 / 65%); color: #006bc9; font-weight: 700; }
+.source-message { margin: 0; border-radius: 0; font-size: 13px; padding: 10px 16px; }
+.catalog-count { display: flex; align-items: center; justify-content: space-between; }
+.catalog-count .btn { font-size: 12px; }
+.delete-ship { margin-top: 8px; }
+.containerships-card .delete-ship { color: white; }
+.form-page { padding: 22px 18px; }
+.form-page .form-label, .form-page label { color: #111827; font-size: 14px; font-weight: 600; margin: 12px 0 7px; }
+.form-page .btn[type=submit] { margin-top: 20px; }
+.form-page h2 { font-size: 23px; font-weight: 700; }
+.add-page img, .add-page video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 13px; background: #e8f3fc; margin-bottom: 10px; }
+.form-hint { font-size: 13px; color: #526174; margin-top: 14px; }
+.draft-status { color: #526174; font-size: 13px; }
+.is-liked svg { fill: white; }
 @media (max-width: 360px) { .catalog-content { padding: 12px; } .containerships-grid { gap: 10px; } .containerships-card .card-body { padding: 10px; } .containerships-card .card-title { font-size: 15px; } .feed-copy { right: 126px; left: 14px; } .feed-actions { right: 8px; width: 106px; } .feed-copy h1 { font-size: 25px; } }
