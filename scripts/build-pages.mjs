@@ -33,7 +33,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   if (request.headers.has('Range')) return;
-  if (request.mode === 'navigate' && (request.url === scope || request.url === index)) {
+  const path = new URL(request.url).pathname;
+  if (request.mode === 'navigate' && (path === new URL(scope).pathname || path === new URL(index).pathname)) {
     event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(index)) || fetch(request)));
   } else if (files.includes(request.url)) {
     event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(request)) || fetch(request)));

@@ -138,3 +138,5 @@ npm.cmd run preview
 - Для HTTPS подготовьте доверенный клиентом сертификат с IP ноутбука в SAN. Например, через mkcert: `mkcert -cert-file certs/localhost.pem -key-file certs/localhost-key.pem localhost 127.0.0.1 IP_НОУТБУКА`. Создайте каталог `certs` перед командой. На телефон перенесите и добавьте в доверенные только публичный `rootCA.pem` из `mkcert -CAROOT`.
 - Подключите телефон к той же локальной сети и откройте `https://IP_НОУТБУКА:4173`. Прокси принимает HTTPS на 4173, передаёт `/api` в Go и `/s3` в MinIO. В Windows входящий TCP 4173 должен быть доступен в частной сети.
 - Каталог использует 1 колонку до 360 px, 2 от 360 px, 3 от 640 px, 4 от 960 px. Контейнер ограничен 1152 px, форма — 560 px, лента — 720 px.
+
+Бэкенд проекта — https://github.com/oravailable/loading_backend.
