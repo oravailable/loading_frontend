@@ -56,6 +56,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .feed-description details[open] > p { display: block; max-height: 220px; overflow-y: auto; margin-top: 8px; }
 .feed-description details[open] summary { font-size: 0; }
 .feed-description details[open] summary::after { content: 'Свернуть'; font-size: 14px; }
+.feed-description .feed-attribute-details { margin-top: 7px; }
+.feed-attribute-list { display: grid; gap: 5px; margin: 7px 0 0; }
+.feed-attribute-details[open] .feed-attribute-list { max-height: 100px; overflow-y: auto; }
+.feed-attribute-list div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.feed-attribute-list dt { font-weight: 400; }
+.feed-attribute-list dd { margin: 0; text-align: right; font-weight: 700; }
 .feed-actions { position: absolute; right: 12px; bottom: 65px; width: 115px; display: flex; flex-direction: column; align-items: center; }
 .icon-button { width: 58px; height: 58px; min-height: 58px; border-radius: 50%; display: grid; place-items: center; padding: 14px; }
 .icon-button svg { width: 100%; height: 100%; }
@@ -84,3 +90,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .draft-status { color: #526174; font-size: 13px; }
 .is-liked svg { fill: white; }
 @media (max-width: 360px) { .catalog-content { padding: 12px; } .containerships-grid { gap: 10px; } .containerships-card .card-body { padding: 10px; } .containerships-card .card-title { font-size: 15px; } .feed-copy { right: 126px; left: 14px; } .feed-actions { right: 8px; width: 106px; } .feed-copy h1 { font-size: 25px; } }
+
+/* Catalogue: 1 / 2 / 3 / 4 columns. Keep the Lab 6 card and navigation styles. */
+.containerships-app { --app-width: 1152px; max-width: var(--app-width); }
+.containerships-navbar { max-width: var(--app-width); }
+.containerships-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.catalog-count { flex-wrap: wrap; gap: 8px; }
+.feed-page { max-width: 720px; margin-inline: auto; }
+.form-page { width: min(100%, 560px); margin-inline: auto; }
+@media (min-width: 360px) {
+  .containerships-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .catalog-content { padding: 24px; }
+  .containerships-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .feed-copy { left: 28px; right: 175px; }
+  .feed-actions { right: 24px; width: 130px; }
+  .form-page { padding: 32px 24px; }
+}
+@media (min-width: 960px) {
+  .containerships-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

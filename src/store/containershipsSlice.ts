@@ -7,13 +7,24 @@ import { containerships as mock } from '../data/containerships';
 import { FULL_RANGE } from '../components/ContainershipsCapacityFilter';
 import { containershipsSignedIn, containershipsSignedOut } from './containershipsAuth';
 
+import { containershipsMockOnly } from '../api/containershipsMode';
+
 type ThunkConfig = { state: ContainershipsRootState; rejectValue: string };
 const params = (state: ContainershipsRootState) => ({ headers: containershipsHeaders(!!state.containershipsAuth.user) });
 const query = (state: ContainershipsRootState) => ({ minCapacity: state.containerships.filter.min, maxCapacity: state.containerships.filter.max });
 const mockItems = (state: ContainershipsRootState) => mock.filter(s => s.capacity >= state.containerships.filter.min && s.capacity <= state.containerships.filter.max);
 
+function mockFeed(state: ContainershipsRootState, input: { id?: number; next?: boolean }) {
+  const items = mockItems(state);
+  if (!items.length) return null;
+  const index = items.findIndex(ship => ship.id === input.id);
+  if (input.next) return items[(index + 1) % items.length];
+  return input.id ? items[index] ?? null : items[0];
+}
+
 export const containershipsLoadCatalog = createAsyncThunk<{ items: Containership[]; source: 'api' | 'mock' }, void, ThunkConfig>('containerships/loadCatalog', async (_, api) => {
   const state = api.getState();
+  if (containershipsMockOnly) return { items: mockItems(state), source: 'mock' };
   try {
     const response = await containershipsClient.api.listContainerships(query(state), params(state));
     return { items: response.data.data.map(s => containershipsView(s)), source: 'api' };
@@ -25,15 +36,14 @@ export const containershipsLoadCatalog = createAsyncThunk<{ items: Containership
 
 export const containershipsLoadFeed = createAsyncThunk<{ ship: Containership | null; source: 'api' | 'mock' }, { id?: number; next?: boolean }, ThunkConfig>('containerships/loadFeed', async (input, api) => {
   const state = api.getState();
+  if (containershipsMockOnly) return { ship: mockFeed(state, input), source: 'mock' };
   try {
     const response = await containershipsClient.api.feedContainerships({ ...query(state), ...input }, params(state));
     const data = response.data.data;
     return { ship: data.containership ? { ...containershipsView(data.containership, data.is_liked), likes_count: data.like_count } : null, source: 'api' };
   } catch (error) {
     if (!state.containershipsAuth.user && containershipsUnavailable(error)) {
-      const items = mockItems(state); const index = items.findIndex(s => s.id === input.id);
-      const ship = input.next ? items[(index + 1) % items.length] : input.id ? items.find(s => s.id === input.id) : items[0];
-      return { ship: ship || null, source: 'mock' };
+      return { ship: mockFeed(state, input), source: 'mock' };
     }
     return api.rejectWithValue(containershipsError(error));
   }

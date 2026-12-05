@@ -124,3 +124,17 @@ npm.cmd run preview
 ## Источники
 
 [Задание курса](https://github.com/iu5git/Web), [методика кодогенерации и Redux](https://github.com/iu5git/Web/blob/main/tutorials/lab7/README.md), [Redux Toolkit](https://redux-toolkit.js.org/), [Axios](https://axios-http.com/docs/intro), [swagger-typescript-api](https://github.com/acacode/swagger-typescript-api), [Vite proxy](https://vite.dev/config/server-options#server-proxy).
+
+## Дополнительные атрибуты контейнеровозов
+
+На странице подробной информации («Подробнее» → «Характеристики») показывается вертикальный список атрибутов, полученный отдельным запросом `GET /api/containerships/{id}/attributes`. Для запроса используется Axios; публичное чтение работает без входа. Схема таблиц, JSON и порядок показа: [документация расширения](docs/containerships_attributes.md).
+
+## ЛР 7
+
+Демонстрационная сборка — [GitHub Pages](https://oravailable.github.io/loading_frontend/). Каталог и лента работают с локальными данными. Фильтр вместимости хранится в Redux и сохраняет значения при возврате из карточки. Установка PWA доступна через меню браузера. После загрузки кэша интерфейс и фотографии доступны без сети, видео загружается по сети.
+
+- Сборка для Pages: `npm run build:pages`. Ветка `containerships-lr7` запускает публикацию через GitHub Actions.
+- Для локального API: `npm run build`, затем `npm run preview:lan`. Запустите Go API на 8080 и MinIO на 9000. Порты можно переопределить в `.env.local` по примеру `.env.example`.
+- Для HTTPS подготовьте доверенный клиентом сертификат с IP ноутбука в SAN. Например, через mkcert: `mkcert -cert-file certs/localhost.pem -key-file certs/localhost-key.pem localhost 127.0.0.1 IP_НОУТБУКА`. Создайте каталог `certs` перед командой. На телефон перенесите и добавьте в доверенные только публичный `rootCA.pem` из `mkcert -CAROOT`.
+- Подключите телефон к той же локальной сети и откройте `https://IP_НОУТБУКА:4173`. Прокси принимает HTTPS на 4173, передаёт `/api` в Go и `/s3` в MinIO. В Windows входящий TCP 4173 должен быть доступен в частной сети.
+- Каталог использует 1 колонку до 360 px, 2 от 360 px, 3 от 640 px, 4 от 960 px. Контейнер ограничен 1152 px, форма — 560 px, лента — 720 px.

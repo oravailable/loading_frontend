@@ -14,3 +14,10 @@ export interface Containership {
 }
 
 export interface CapacityRange { min: number; max: number }
+
+export interface ContainershipAttribute {
+  id: number;
+  name: string;
+  value: string;
+  unit: string;
+}

@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv, type ProxyOptions } from 'vite';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
@@ -19,5 +20,21 @@ export default defineConfig(({ mode }) => {
     '/api': unavailable(apiTarget),
     '/s3': { ...unavailable(env.CONTAINERSHIPS_S3_TARGET || 'http://127.0.0.1:9000'), rewrite: (path: string) => path.replace(/^\/s3/, '') },
   };
-  return { plugins: [react()], base: './', server: { proxy }, preview: { proxy } };
+  const lan = mode === 'lan';
+  const https = lan ? {
+    key: readFileSync(env.CONTAINERSHIPS_TLS_KEY || 'certs/localhost-key.pem'),
+    cert: readFileSync(env.CONTAINERSHIPS_TLS_CERT || 'certs/localhost.pem'),
+  } : undefined;
+  return {
+    plugins: [react()],
+    base: './',
+    server: { proxy },
+    preview: {
+      host: lan ? '0.0.0.0' : '127.0.0.1',
+      port: 4173,
+      strictPort: true,
+      https,
+      proxy,
+    },
+  };
 });
